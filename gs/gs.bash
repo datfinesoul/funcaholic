@@ -93,17 +93,17 @@ gs() {
 			local cmd_list=""
 			while IFS= read -r cmd; do
 				[[ -z "${cmd}" ]] && continue
-				if [[ -z "${seen_commands["${cmd}"]}" ]]; then
+				if [[ -z "${seen_commands["${cmd}"]:-}" ]]; then
 					seen_commands["${cmd}"]=1
-					cmd_descriptions["${cmd}"]="${dir_descriptions["${cmd}"]}"
+					cmd_descriptions["${cmd}"]="${dir_descriptions["${cmd}"]:-}"
 					cmd_list+="${cmd}"$'\n'
 				fi
 			done < <(eval "${find_cmd}" | sort -f)
 
 			# Backfill missing descriptions from parent directories
 			for key in "${!dir_descriptions[@]}"; do
-				if [[ -n "${seen_commands["${key}"]}" && -z "${cmd_descriptions["${key}"]}" ]]; then
-					cmd_descriptions["${key}"]="${dir_descriptions["${key}"]}"
+				if [[ -n "${seen_commands["${key}"]:-}" && -z "${cmd_descriptions["${key}"]:-}" ]]; then
+					cmd_descriptions["${key}"]="${dir_descriptions["${key}"]:-}"
 				fi
 			done
 
@@ -133,19 +133,19 @@ gs() {
 		# When a command appears in multiple _gs dirs, only the closest occurrence is shown
 		for dir in "${dir_order[@]}"; do
 			# Skip directories with no commands to display
-			[[ -z "${gs_dir_commands["${dir}"]}" ]] && continue
+			[[ -z "${gs_dir_commands["${dir}"]:-}" ]] && continue
 
 			echo "${dir}"
 			while IFS= read -r cmd; do
 				[[ -z "${cmd}" ]] && continue
 
-				local desc="${cmd_descriptions["${cmd}"]}"
+				local desc="${cmd_descriptions["${cmd}"]:-}"
 				if [[ -n "${desc}" ]]; then
 					printf "→ %-${max_len}s : %s\n" "${cmd}" "${desc}"
 				else
 					printf "→ %s\n" "${cmd}"
 				fi
-			done <<< "${gs_dir_commands["${dir}"]}"
+			done <<< "${gs_dir_commands["${dir}"]:-}"
 		done
 	fi
 }
