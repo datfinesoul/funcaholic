@@ -43,6 +43,15 @@ else
     echo "zsh not available or zsh test script not executable - skipping zsh tests"
 fi
 
+# Run zsh nounset regression tests (if zsh is available)
+if command -v zsh >/dev/null 2>&1 && [[ -x "${SCRIPT_DIR}/test_gs_nounset.zsh" ]]; then
+    echo "Running zsh nounset tests:"
+    zsh "${SCRIPT_DIR}/test_gs_nounset.zsh" || overall_status=1
+    echo
+else
+    echo "zsh not available or zsh nounset test script not executable - skipping zsh nounset tests"
+fi
+
 if [[ ${overall_status} -ne 0 ]]; then
     echo "Some tests failed!"
     exit 1
