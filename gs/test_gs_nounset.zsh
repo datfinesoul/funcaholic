@@ -98,6 +98,9 @@ DEEPER="${TEST_REPO}/sub/deeper"
 # 1. Listing with no argument, from a subdirectory.
 run_nounset_test "list_from_subdirectory" "${DEEPER}" "hello"
 
+# 1b. Listing from the repository root (empty dirs array).
+run_nounset_test "list_from_root" "${TEST_REPO}" "hello"
+
 # 2. Unknown command falls back to the listing.
 run_nounset_test "list_for_unknown_command" "${DEEPER}" "hello" nosuchcommand
 

@@ -43,7 +43,11 @@ gs() {
 	#  3. project/_gs
 	#  4. _gs (repo root)
 	for (( index="${length}"; index>=0; index-- )); do
-		gs_path="${tld}$(printf "/%s" "${dirs[@]:0:$index}")/_gs"
+		if [[ ${index} -eq 0 ]]; then
+			gs_path="${tld}/_gs"
+		else
+			gs_path="${tld}$(printf "/%s" "${dirs[@]:0:$index}")/_gs"
+		fi
 		gs_path="${gs_path//\/\//\/}"  # Normalize path
 
 		if [[ -e "${gs_path}" ]]; then

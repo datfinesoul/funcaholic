@@ -21,7 +21,7 @@ if [[ -x "${SCRIPT_DIR}/test_gs.bash" ]]; then
     echo
 else
     echo "bash test script not found or not executable"
-    exit 1
+    overall_status=1
 fi
 
 # Run bash nounset regression tests
@@ -31,7 +31,7 @@ if [[ -x "${SCRIPT_DIR}/test_gs_nounset.bash" ]]; then
     echo
 else
     echo "bash nounset test script not found or not executable"
-    exit 1
+    overall_status=1
 fi
 
 # Run zsh tests (if zsh is available)
